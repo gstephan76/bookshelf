@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: book-frontend
+  template:
+    metadata:
+      labels:
+        app: book-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: quay.io/gstephan/frontend:latest # IMPORTANT: Replace with your image
+          ports:
+            - containerPort: 3000
+          env:
+            - name: BACKEND_API_URL
+              value: "http://backend-service.bookshelf.svc.cluster.local:5000/api/books" # Connects to the backend service

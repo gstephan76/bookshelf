@@ -1,0 +1,49 @@
+# This file defines two separate Route objects.
+# The OpenShift Router will process both and direct traffic accordingly.
+
+# ----------------- Route for the Backend API -----------------
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: backend-api-route
+  labels:
+    app: backend
+spec:
+  # If you have a custom domain, you can specify it here.
+  # If you leave it blank, OpenShift will generate a unique hostname for you.
+  # host: books.apps.my-openshift-cluster.com
+  path: /api # This route will only match requests starting with /api
+  to:
+    kind: Service
+    name: backend-service # Directs traffic to our backend service
+    weight: 100
+  port:
+    targetPort: 5000 # Matches the port defined in the backend-service
+  tls:
+    # 'edge' termination means the OpenShift Router handles TLS encryption.
+    # The traffic from the router to the pod is not encrypted.
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect # Redirects http to https
+
+---
+# ----------------- Route for the Frontend UI -----------------
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: frontend-route
+  labels:
+    app: frontend
+spec:
+  # IMPORTANT: This should have the same 'host' as the backend route.
+  # If you leave 'host' blank in both, OpenShift will automatically use the
+  # same generated hostname for both routes.
+  # host: books.apps.my-openshift-cluster.com
+  to:
+    kind: Service
+    name: frontend-service # Directs traffic to our frontend service
+    weight: 100
+  port:
+    targetPort: 80 # Matches the port defined in the frontend-service
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

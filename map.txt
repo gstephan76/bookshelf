@@ -1,0 +1,39 @@
+book-app/
+├── backend/
+│   ├── app.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/
+│   ├── public/
+│   │   └── css/
+│   │       └── style.css
+│   ├── views/
+│   │   └── books.ejs
+│   ├── Dockerfile
+│   ├── package.json
+│   └── server.js
+├── database/
+│   └── init.sql
+└── kubernetes/
+    ├── 01-db-secret.yaml
+    ├── 02-db-configmap.yaml
+    ├── 03-mariadb-pvc.yaml
+    ├── 04-mariadb-deployment.yaml
+    ├── 05-mariadb-service.yaml
+    ├── 06-backend-deployment.yaml
+    ├── 07-backend-service.yaml
+    ├── 08-frontend-deployment.yaml
+    ├── 09-frontend-service.yaml
+    └── 10-frontend-route.yaml
+
+
+docker build -t your-image-repo/book-backend:v1 .
+docker push your-image-repo/book-backend:v1
+
+# First, install dependencies locally so the Dockerfile can use the package-lock.json
+npm install
+docker build -t your-image-repo/book-frontend:v1 .
+docker push your-image-repo/book-frontend:v1
+
+# Apply all files in the directory
+kubectl apply -f
