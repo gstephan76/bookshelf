@@ -1,1 +1,1 @@
-This is simple conteinerized two tier microservices application.
+This is simple conteinerized microservices application. Its purpose it is to demo Kubernetes features.
